@@ -4,10 +4,11 @@ sudo nano /etc/fstab
 
 #ADICIONAR FIM DO ARQUIVO
 
-UUID=d88eb048-b641-4e99-af53-ec46969a9739 /mnt/HD ext4 defaults,noatime,exec 0 2
+UUID=d88eb048-b641-4e99-af53-ec46969a9739 /mnt/JOGOS ext4 defaults,noatime,exec 0 2
 
 
 
 #Permissoes
-sudo chown -R $USER:$USER /mnt/HD
-sudo chmod -R u+rwX /mnt/HD
+sudo mkdir /mnt/JOGOS
+sudo chown -R $USER:$USER /mnt/JOGOS
+sudo chmod -R u+rwX /mnt/JOGOS
