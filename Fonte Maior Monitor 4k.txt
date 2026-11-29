@@ -1,0 +1,54 @@
+GUIA: AUMENTAR A FONTE DO BOOT (TTY/CONSOLE) EM TELAS 4K NO ARCH LINUX
+========================================================================
+
+Em telas 4K (3840x2160), a fonte padrao do console Linux (8x16 pixels) fica 
+muito pequena durante o boot e nos terminais TTY (Ctrl + Alt + F3). 
+Siga os passos abaixo para dobrar o tamanho da fonte (16x32 pixels) logo 
+no inicio da inicializacao.
+
+------------------------------------------------------------------------
+1. INSTALAR O PACOTE DE FONTES TERMINUS
+------------------------------------------------------------------------
+Instale o pacote terminus-font para ter acesso a fontes bitmap maiores:
+
+    sudo pacman -S terminus-font
+
+------------------------------------------------------------------------
+2. CONFIGURAR O /etc/vconsole.conf
+------------------------------------------------------------------------
+Edite ou crie o arquivo de configuracao do console virtual:
+
+    sudo nano /etc/vconsole.conf
+
+Adicione ou atualize as linhas abaixo (use ter-v32b para negrito ou 
+ter-v32n para normal):
+
+    KEYMAP=br-abnt2
+    FONT=ter-v32b
+
+(Nota: Caso nao queira instalar o terminus-font, use FONT=latarcyrheb-sun32)
+
+------------------------------------------------------------------------
+3. VERIFICAR O HOOK CONSOLEFONT NO MKINITCPIO
+------------------------------------------------------------------------
+Abra o arquivo /etc/mkinitcpio.conf e verifique se o hook "consolefont" 
+esta presente na linha HOOKS (logo apos "keymap"):
+
+    sudo nano /etc/mkinitcpio.conf
+
+Exemplo da linha HOOKS configurada corretamente:
+
+    HOOKS=(base udev autodetect microcode modconf kms keyboard keymap consolefont block filesystems fsck)
+
+------------------------------------------------------------------------
+4. REGENERAR A IMAGEM DE BOOT (INITRAMFS)
+------------------------------------------------------------------------
+Execute o comando abaixo para aplicar a nova fonte nas imagens do kernel:
+
+    sudo mkinitcpio -P
+
+------------------------------------------------------------------------
+5. VERIFICACAO
+------------------------------------------------------------------------
+Reinicie o computador. As mensagens de inicializacao e os terminais TTY 
+ja devem aparecer com a fonte ampliada.
