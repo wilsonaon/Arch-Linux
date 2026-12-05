@@ -1,0 +1,4 @@
+sudo pacman -S --needed git fastfetch btop gamemode lib32-gamemode p7zip unrar unzip zip lrzip lzop ffmpeg gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav dosfstools
+sudo pacman -S --needed ttf-liberation ttf-dejavu opendesktop-fonts
+sudo pacman -S --needed ntfs-3g exfatprogs gvfs gvfs-mtp
+sudo pacman -S --needed gnome-text-editor nautilus file-roller loupe papers gnome-disk-utility
