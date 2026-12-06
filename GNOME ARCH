@@ -9,3 +9,11 @@ sudo pacman -S --needed gnome-text-editor nautilus file-roller loupe papers gnom
 
 Fresh Web Wallpapers
 AppIndicator
+
+
+#TOKEN
+Tessera e Pj
+flatpark.org
+
+sudo pacman -S --needed pcsclite ccid opensc
+sudo systemctl enable --now pcscd.socket
