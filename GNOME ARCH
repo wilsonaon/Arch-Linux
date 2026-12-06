@@ -2,3 +2,10 @@ sudo pacman -S --needed git fastfetch btop gamemode lib32-gamemode p7zip unrar u
 sudo pacman -S --needed ttf-liberation ttf-dejavu opendesktop-fonts
 sudo pacman -S --needed ntfs-3g exfatprogs gvfs gvfs-mtp
 sudo pacman -S --needed gnome-text-editor nautilus file-roller loupe papers gnome-disk-utility
+
+
+
+#Extensoes
+
+Fresh Web Wallpapers
+AppIndicator
