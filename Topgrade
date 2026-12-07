@@ -7,7 +7,11 @@ Desabilitando Auto Update
 
 [misc]
 no_self_update = true
+OU 
 
+[misc]
+# ... outras configurações ...
+disable = ["self_update"]
 
 Deixando AUTOMATICO
 
